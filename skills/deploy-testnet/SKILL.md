@@ -1,5 +1,6 @@
 ---
 description: Prepare and check a TON testnet deployment of the current Acton project — build, tests and local emulation, then the user broadcasts with the exact command given, then an on-chain check. Pass the script path as an argument (defaults to contracts/scripts/deploy.tolk).
+argument-hint: "[script]"
 disable-model-invocation: true
 ---
 

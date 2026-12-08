@@ -65,4 +65,12 @@ goes into code and checklists.
   Developer Terms Section 6.2 unchanged: digital goods only in Stars.
 - `@tonconnect/ui` 3.1.0 / 5.0.0 (October 2026): typed errors with class names, 5.0 is a version
   alignment with the same code (package CHANGELOG, `UserRejectsError` exported from the SDK).
-- Unchanged on 15 November 2026: Tolk 1.5, Acton 1.2.1, Mini Apps (last change in 10.1).
+- Bot API 10.5 (22 November 2026), checked 8 December 2026: `setMySettings`, `getMe` returns
+  `BotFullInfo`, `t.me/botinvite` links, `blocks` in expandable quotes. Developer Terms 6.2.6:
+  15% fee on Stars purchases while topics in private chats are enabled. Widgets still closed in
+  production (issue 947, levlam, 24 November 2026).
+- aiogram 3.33 security advisories (19 November 2026) and 3.34 / grammY 1.48 with Bot API 10.5
+  (release notes).
+- `@tonconnect/ui` 6.0–6.2 (27 November – 2 December 2026): redesigned modal,
+  `withSecondaryButton`, `isCompact`; `@tonconnect/sdk` 5.0.2 restore fix (package CHANGELOGs).
+- Unchanged on 8 December 2026: Tolk 1.5, Acton 1.2.1, Mini Apps (last change in 10.1).

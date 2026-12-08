@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.2 — 2026-12-08
+- Display name is now "Telegram Dev by daniilganiev" so it is clear who makes the plugin
+  (directory brand rule). The plugin name `telegram-dev` is unchanged.
+- Removed `documentationUrl` and `supportUrl` from `plugin.json` (not plugin fields; the
+  homepage links to both).
+- Bot API 10.5: `setMySettings` (settings that were BotFather-only), `getMe` returns
+  `BotFullInfo`, bot invite links, block quotes with `blocks`.
+- Payments: the 15% non-refundable fee on Stars purchases while topics in private chats are
+  enabled (Developer Terms 6.2.6), in `telegram-payments` and `telegram-bot`.
+- aiogram 3.33 security fixes (token in network errors) and framework versions with 10.5.
+- TON Connect UI 6.x: redesigned modal, `withSecondaryButton`, `isCompact`; SDK 5.0.2 restore fix.
+- Widgets: re-checked, still closed in production.
+
 ## 0.3.1 — 2026-11-15
 - Removed hooks and the Node scripts in `scripts/` (directory rules). Their checks are now rules
   in the skills: no secrets in source or commands, no reading `.env`/`wallets.toml`, no

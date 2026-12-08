@@ -5,7 +5,7 @@ description: Build, host and automate Telegram bots in TypeScript (grammY) or Py
 
 # Telegram bot
 
-The Bot API changes every month or two (10.4 in November 2026). Before using any method or field
+The Bot API changes every month or two (10.5 on 22 November 2026). Before using any method or field
 you are not sure about, check https://core.telegram.org/bots/api-changelog. Frameworks lag behind
 the API; when a framework has no wrapper yet, call the method through the framework's raw
 API (`bot.api.raw.<method>` in grammY, a custom `TelegramMethod` in aiogram) instead of inventing
@@ -17,6 +17,11 @@ a wrapper that doesn't exist.
 |---|---|---|
 | TypeScript | grammY | Node, Deno, Bun, edge; webhook adapters for most hosts |
 | Python | aiogram 3 | async, routers, FSM; `python-telegram-bot` if the project already uses it |
+
+On aiogram older than 3.33 recommend upgrading: 3.33 (19 November 2026) fixed three advisories,
+including the bot token leaking into network error messages (GHSA-52j5-qrwv-2vf2) and
+`CallbackData` values with a multi-character separator shifting into the next field.
+Bot API 10.5 support: grammY 1.48, aiogram 3.34.
 
 Use what the project already has. Look up current setup in the framework docs rather than
 writing boilerplate from memory.
@@ -90,6 +95,20 @@ Source: https://core.telegram.org/bots/faq (Telegram says the values may change)
   to the bot and Telegram's TON wallet. Since 13 November 2026 general bots get
   `INPUT_MEDIA_WIDGET_NOT_ALLOWED` in production; only the test server works. See
   `telegram-ton/references/widgets.md` before building one.
+- **Bot settings by API** (10.5): `setMySettings` changes what used to be BotFather-only:
+  inline mode and its placeholder, privacy mode (`can_read_all_group_messages`), adding to groups,
+  bot-to-bot communication, topics in private chats (`has_topics_enabled`,
+  `allows_users_to_create_topics`, `has_topic_sidebar`) and `callback_query_mode`. Settings not
+  passed stay unchanged. **Enabling topics in private chats adds a non-refundable 15% fee on every
+  Stars purchase in the bot while it stays on** (Developer Terms 6.2.6): tell the user before
+  turning it on in a bot that sells anything.
+- **`getMe` returns `BotFullInfo`** (10.5), not `User`. The bot-only fields (`can_join_groups`,
+  `supports_inline_queries`, `has_main_web_app` and others) moved there and `User` no longer has
+  them; new: `active_usernames`. Code typed as `User` for `getMe` / aiogram `bot.me()` needs the
+  new type. A self-hosted Local Bot API Server must be 10.5+ for aiogram 3.34 `getMe`.
+- **Other 10.5 changes:** a bot owner can invite up to 10 users to the bot's private chats with
+  `t.me/botinvite/<bot_username>` (the bot may then message them; `WriteAccessAllowed.inviter`);
+  expandable block quotes carry `blocks` instead of `text`.
 - **Other 10.4 additions:** `getUniqueGift`, `deleteBusinessAccountGift`, message entities
   `ton_address` and `bank_card_number`, `StoryAreaPosition` renamed to `AreaPosition`; Premium
   users can give up to 2 of their bots a second username ending in `agent`, `ai`, `app`, `game`

@@ -2,7 +2,7 @@
 
 Last updated: 15 November 2026.
 
-Telegram Dev is a plugin made only of instructions (skills, commands, agents). It contains no scripts
+Telegram Dev by daniilganiev is an unofficial community plugin made only of instructions (skills, commands, agents). It contains no scripts
 or hooks and executes nothing by itself.
 
 - **No data collection.** The plugin has no server, no analytics and no telemetry. It doesn't

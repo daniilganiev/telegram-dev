@@ -43,6 +43,13 @@ name in `error.name` instead of `"Error"`, and a wallet rejection arrives as a t
 `UserRejectsError` instead of `TonConnectUIError: Unhandled error`. Check with `instanceof`,
 not by comparing `error.name` with `"Error"` or by parsing messages.
 
+`@tonconnect/ui` / `ui-react` 6.0 (27 November 2026) is a redesign of the connect modal, not an
+API change: without `uiPreferences.withSecondaryButton` the separate wallet button under
+"Connect Telegram" is gone, and `uiPreferences.isCompact` folds the other wallets behind a toggle
+(6.1 on desktop too). If a user says a wallet button "disappeared" after an upgrade, check these
+options first. Before 5.0.2 (`@tonconnect/sdk`) `useIsConnectionRestored()` could stay `false`
+for up to 12 seconds when several bridges were unreachable; upgrade rather than adding timeouts.
+
 Bridge unreachable: the SDK retries the SSE channel every 2 s and `POST /message` every 5 s;
 show a "connection problem" state and offer to reconnect. Methods take an `AbortSignal`.
 

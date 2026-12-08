@@ -1,4 +1,4 @@
-# Telegram Dev: Claude plugin
+# Telegram Dev by daniilganiev: unofficial Claude plugin
 
 A Claude plugin for building in Telegram the right way: bots in TypeScript or Python, Mini Apps
 with server-side `initData` validation, Telegram Stars payments and the rules around them, and
@@ -90,7 +90,7 @@ Ask Claude in plain language; the plugin's skills load on their own.
 
 ## Requirements
 
-- Claude Code for commands and agents; skills also work in other Claude surfaces.
+- Claude Code for slash commands and agents; skills also work in other Claude surfaces.
 - For contracts: [Acton](https://ton-blockchain.github.io/acton/docs/installation) 1.2.0+.
   **On Windows, Acton runs only inside WSL (Ubuntu 22.04+).** Everything else works without
   Acton.
@@ -106,7 +106,7 @@ For plugin development:
 
 ```bash
 claude --plugin-dir ./telegram-dev
-claude plugin validate .claude-plugin/plugin.json --strict
+claude plugin validate .claude-plugin/plugin.json   # the privacyPolicyUrl warning is expected
 ```
 
 ## Does it help?

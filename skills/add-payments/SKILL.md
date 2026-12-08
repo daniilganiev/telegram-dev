@@ -1,6 +1,6 @@
 ---
 description: Add payments to an existing Telegram bot or Mini App — Stars for digital goods by default, a card provider for physical goods, TON only where Telegram allows it. Optionally pass what is being sold.
-argument-hint: [what is sold]
+argument-hint: "[what you sell]"
 disable-model-invocation: true
 ---
 

@@ -30,6 +30,11 @@ silently build what they asked for. This includes paying with Telegram's own TON
 HTML widget (Bot API 10.4): it is still crypto. Borderline cases: point to Section 6.2 of the Telegram Bot
 Platform Developer Terms and record the decision in `PRODUCT.md`.
 
+**Topics in private chats cost 15%.** While a bot has topics in private chats enabled (BotFather
+or `setMySettings` with `has_topics_enabled`, Bot API 10.5), Telegram withholds a non-refundable
+15% of every Stars purchase in it (Developer Terms 6.2.6). Before enabling topics in a bot that
+sells for Stars, say so and let the user decide.
+
 ## Stars flow
 
 1. **Invoice.** `sendInvoice` into a chat, or `createInvoiceLink` for a link a Mini App opens with
