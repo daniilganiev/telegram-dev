@@ -13,9 +13,8 @@ https://ton-blockchain.github.io/acton/docs/installation (the user runs the inst
 themselves), then check with `acton --version`. WSL, `trunk` and source builds are best-effort.
 
 Official agent skills (`acton`, `tolk`, `func2tolk`, `ton-blockchain`) live in
-https://github.com/ton-blockchain/skills; install with
-`npx skills add https://github.com/ton-blockchain/skills` (add `-g` for global). This plugin
-doesn't duplicate them; install them for deeper Acton and Tolk guidance.
+https://github.com/ton-blockchain/skills. This plugin doesn't duplicate them; for deeper Acton
+and Tolk guidance, point the user to that repository.
 
 ## Commands
 

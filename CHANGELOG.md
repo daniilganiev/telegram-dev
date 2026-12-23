@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3 — 2026-12-23
+- Removed the command that installed TON's official agent skills from another repository
+  (directory review). The Acton cheatsheet now links to that repository instead.
+
 ## 0.3.2 — 2026-12-08
 - Display name is now "Telegram Dev by daniilganiev" so it is clear who makes the plugin
   (directory brand rule). The plugin name `telegram-dev` is unchanged.
