@@ -20,6 +20,8 @@ processing guide and the Tolk docs, checked October 2026. Nothing here replaces 
       The bounce mode (`NoBounce`, `Only256BitsOfBody`, `RichBounce`) is a conscious choice and
       not mixed across messages without a plan.
 - [ ] Message ordering between different contracts is not assumed.
+- [ ] No outgoing message carries libraries in its `StateInit`: not allowed since global version 18
+      (mainnet, 25 November 2026).
 
 ## External messages and signatures
 - [ ] `acceptExternalMessage()` is only reached after the request is validated (signature,

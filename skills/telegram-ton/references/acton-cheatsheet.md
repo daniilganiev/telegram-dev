@@ -12,6 +12,11 @@ Ubuntu 22.04+ baseline). **Native Windows is not supported: install and run Acto
 https://ton-blockchain.github.io/acton/docs/installation (the user runs the installer
 themselves), then check with `acton --version`. WSL, `trunk` and source builds are best-effort.
 
+Version 1.3.0 is dated 1 January 2027 in the changelog; on that day the latest downloadable release
+was still 1.2.1, so check what the user has. 1.3.0 adds `acton wrapper --go`, `acton up --rollback`
+and `acton localnet --genesis`, and new app templates lint with Biome, where warnings fail
+`npm run lint`. The source verifier stops accepting new Tact submissions (Tolk and FunC stay).
+
 Official agent skills (`acton`, `tolk`, `func2tolk`, `ton-blockchain`) live in
 https://github.com/ton-blockchain/skills. This plugin doesn't duplicate them; for deeper Acton
 and Tolk guidance, point the user to that repository.

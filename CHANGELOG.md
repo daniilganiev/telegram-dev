@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.4 — 2027-01-01
+- New `telegram-bot/references/serverless.md`: Telegram Serverless, Telegram's own hosting for bots
+  and Mini Apps. When it fits, what ordinary Node code gets wrong there, and which commands act on
+  the live bot.
+- Mini Apps: the tma.js quick start is rewritten for `@tma.js/sdk` 4.0 (the old one used a removed
+  method), with the breaking changes from 3.x. `initData` checks with `@tma.js/init-data` 4.x;
+  `@telegram-apps/init-data-node` is deprecated.
+- TON payments: TON Center webhooks with signature checks, and self-hosted processors from the TON
+  docs. TON Pay is no longer recommended: its page left the TON docs.
+- Fixed two dead links to the TON docs and the moved Tolk pages.
+- Acton 1.3.0, grammY 1.48.1, TON Connect SDK 5.1.2, no libraries in `StateInit` since TON global
+  version 18. Widgets: re-checked, still closed in production.
+- README: install from the Claude directory.
+
 ## 0.3.3 — 2026-12-23
 - Removed the command that installed TON's official agent skills from another repository
   (directory review). The Acton cheatsheet now links to that repository instead.

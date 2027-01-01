@@ -49,6 +49,8 @@ API change: without `uiPreferences.withSecondaryButton` the separate wallet butt
 (6.1 on desktop too). If a user says a wallet button "disappeared" after an upgrade, check these
 options first. Before 5.0.2 (`@tonconnect/sdk`) `useIsConnectionRestored()` could stay `false`
 for up to 12 seconds when several bridges were unreachable; upgrade rather than adding timeouts.
+Before 5.1.2 a new connection started right after a rejected one (wrong network, missing features)
+could be lost on page reload or raise an unhandled `TypeError`; same advice.
 
 Bridge unreachable: the SDK retries the SSE channel every 2 s and `POST /message` every 5 s;
 show a "connection problem" state and offer to reconnect. Methods take an `AbortSignal`.

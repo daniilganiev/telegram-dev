@@ -18,7 +18,7 @@ Mini Apps с проверкой `initData` на сервере, платежи �
 | Skill | What it does |
 |---|---|
 | `telegram-dev` | Where to start: bot, Mini App or channel, how to charge, whether you need a blockchain at all |
-| `telegram-bot` | grammY and aiogram bots: webhooks, limits, broadcasts, channel automation, AI bots with streaming, Business and managed bots, Bot API changes of 2026 |
+| `telegram-bot` | grammY and aiogram bots: webhooks, limits, broadcasts, channel automation, AI bots with streaming, Business and managed bots, Telegram Serverless, Bot API changes of 2026 |
 | `telegram-mini-app` | Mini Apps: SDK, theming, safe areas, storage, `initData` validation in TS and Python |
 | `telegram-payments` | Stars: invoices, pre-checkout, refunds, subscriptions, paid media, gifts, go-live requirements |
 | `telegram-ton` | TON Connect, `ton_proof`, accepting TON and jettons, NFTs, reading the chain via TON Center, Tolk contracts |
@@ -96,6 +96,15 @@ Ask Claude in plain language; the plugin's skills load on their own.
   Acton.
 
 ## Installation
+
+**From the Claude directory:** open [Telegram Dev by daniilganiev](https://claude.ai/plugins/id/ca074cee-a6b5-4781-b877-7e5fab8966c8%40anthropic-plugin-directory)
+and add it. It works in Claude apps and Cowork, and syncs to Claude Code 2.1.273 or later when
+you're signed in with the same account.
+
+**RU:** откройте [страницу плагина в каталоге Claude](https://claude.ai/plugins/id/ca074cee-a6b5-4781-b877-7e5fab8966c8%40anthropic-plugin-directory)
+и добавьте его. В Claude Code 2.1.273 и новее он подтянется сам, если вы вошли в тот же аккаунт.
+
+**From GitHub, in Claude Code only:**
 
 ```bash
 /plugin marketplace add daniilganiev/telegram-dev

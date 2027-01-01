@@ -2,7 +2,7 @@
 
 Acton is the toolchain for new TON contracts (Blueprint is legacy but still supported). It
 covers scaffolding, build, tests, scripting, wallets, deployment, verification, linting and
-formatting in one CLI. Tolk itself is at v1.5 (October 2026); see `tolk-essentials.md`
+formatting in one CLI. Tolk itself is at v1.5 (January 2027); see `tolk-essentials.md`
 for version notes. **On Windows, Acton runs only inside WSL (Ubuntu 22.04+); native Windows is
 not supported.** If `acton` isn't found, check this before anything else.
 

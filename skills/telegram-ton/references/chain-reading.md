@@ -36,7 +36,7 @@ Sources: https://docs.ton.org/api/v3/overview, `.../api/v3/authentication`,
 | Address forms (raw / friendly) | `GET /addressBook?address=<addr>` |
 
 Filter parameter names beyond `account`, `limit`, `offset` and `sort` differ per endpoint;
-open the endpoint page under https://docs.ton.org/api/v3/ before relying on one. Old indexer v1
+open the endpoint page from https://docs.ton.org/api/v3/overview before relying on one. Old indexer v1
 (`/api/index`) is disabled.
 
 ## Debugging a failed transaction

@@ -1,8 +1,8 @@
-# Tolk essentials (verified against docs.ton.org/languages/tolk, October 2026)
+# Tolk essentials (verified against the TON docs, October 2026; version re-checked 1 January 2027)
 
 Tolk is the current contract language; FunC is legacy. Read the real docs for anything not
-covered here: https://docs.ton.org/languages/tolk. Version history is in the changelog
-(https://docs.ton.org/languages/tolk/changelog); the language was at **v1.5** when this was
+covered here: https://docs.ton.org/tolk/overview. Version history is in the changelog
+(https://docs.ton.org/tolk/changelog); the language was at **v1.5** when this was
 written, with a new backend planned for v2.0.
 
 ## Version notes that bite

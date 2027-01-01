@@ -43,21 +43,39 @@ against Telegram's public key. Production key:
 exists for the test environment). Bot-token HMAC validation stays the default for your own
 backend; see `init-data-validation.md`.
 
-## tma.js quick start
+## tma.js quick start (4.x)
 
 ```ts
-import { init, backButton, retrieveLaunchParams, themeParams } from "@tma.js/sdk";
+import {
+  backButton, init, miniApp, retrieveRawInitData, themeParams, viewport,
+} from "@tma.js/sdk";
 
-init();
-themeParams.mountSync?.(); // check the current API; mounting helpers differ by version
+init(); // required before anything else
+miniApp.mount(); // mounts themeParams too
 themeParams.bindCssVars();
+await viewport.mount(); // asynchronous
+viewport.bindCssVars();
 backButton.mount();
+miniApp.ready();
 
-const { tgWebAppData: initData } = retrieveLaunchParams();
+const rawInitData = retrieveRawInitData(); // send this string to the backend, which validates it
 ```
 
-For local development outside Telegram, tma.js can mock the environment; look up the current
-`mockEnv` helper in its docs, and never ship the mock to production.
+`@tma.js/sdk` **4.0 (21 December 2026) is a rewrite**, so 3.x snippets fail. Check the installed
+major version first:
+
+- without `init()` everything throws `NotInitializedError`; methods of an unmounted component throw
+  `NotMountedError`;
+- `isAvailable()` and `ifAvailable()` are gone: use `isSupported()`, and `.supports(feature)` for
+  newer parameters;
+- `xFp()` functions became `safeX()` returning a result object; `fp-ts` and `@tma.js/signals` are
+  removed, and values are read as `x()` and watched with `x.subscribe((next, prev) => ...)`;
+- `onClick(fn, true)` became `onClick(fn, { once: true })`, `miniApp.close(true)` became
+  `miniApp.close({ returnBack: true })`;
+- the per-side inset values became `viewport.safeAreaInsets()` and `contentSafeAreaInsets()`.
+
+Don't upgrade a working 3.x app in passing; do it as a separate task. For local development outside
+Telegram call `mockTelegramEnv(...)` before `init()`, and never ship the mock to production.
 
 ## TON Connect settings that bite
 

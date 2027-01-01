@@ -1,7 +1,7 @@
 # HTML widgets with the TON wallet (Bot API 10.4)
 
 Checked against https://core.telegram.org/bots/widgets and the Bot API changelog on
-8 December 2026. Re-check both before building: this feature changes fast.
+1 January 2027. Re-check both before building: this feature changes fast.
 
 ## Status first
 
@@ -9,7 +9,8 @@ Checked against https://core.telegram.org/bots/widgets and the Bot API changelog
 - **Since 13 November 2026 general bots can't send widgets in production, even in private
   chats**: `sendWidget` fails with `INPUT_MEDIA_WIDGET_NOT_ALLOWED`. Confirmed by Telegram
   (https://github.com/tdlib/telegram-bot-api/issues/947): on 24 November 2026 "currently, it is
-  impossible to enable widgets in production", no way to apply, no date for reopening. The widgets
+  impossible to enable widgets in production", no way to apply, no date for reopening; repeated on
+  1 January 2027 ("There is no way to use them in production now"). The widgets
   page still says production works in private chats; the issue is the current answer.
 - The test server still has the full set (private chats, groups, inline mode, forwards).
   Build and test there; tell the user the production launch depends on Telegram reopening access.

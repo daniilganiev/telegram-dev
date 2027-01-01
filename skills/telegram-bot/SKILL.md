@@ -1,11 +1,12 @@
 ---
 name: telegram-bot
-description: Build, host and automate Telegram bots in TypeScript (grammY) or Python (aiogram, python-telegram-bot) — BotFather setup, webhooks vs long polling, commands, deep links, keyboards, groups and channels, broadcasts and rate limits, AI bots that stream replies, Business bots, managed bots, guest mode, ephemeral messages and launching a Mini App. Use this skill whenever the user creates or edits a Telegram bot, asks about BotFather, a bot token, webhooks, getUpdates, bot commands, start parameters, mass messaging, posting to a channel on a schedule, a support or AI chat bot, or hosting a bot on Vercel, a VPS or another serverless platform. Safety rule even without loading this skill. Never open, cat or print .env to debug a token (check variable names only with grep -o '^[A-Za-z_]*=' .env) and never write a real token into source files.
+description: Build, host and automate Telegram bots in TypeScript (grammY) or Python (aiogram, python-telegram-bot) — BotFather setup, webhooks vs long polling, commands, deep links, keyboards, groups and channels, broadcasts and rate limits, AI bots that stream replies, Business bots, managed bots, guest mode, ephemeral messages and launching a Mini App. Use this skill whenever the user creates or edits a Telegram bot, asks about BotFather, a bot token, webhooks, getUpdates, bot commands, start parameters, mass messaging, posting to a channel on a schedule, a support or AI chat bot, or hosting a bot on Vercel, a VPS, Telegram Serverless (tgcloud) or another platform. Safety rule even without loading this skill. Never open, cat or print .env to debug a token (check variable names only with grep -o '^[A-Za-z_]*=' .env) and never write a real token into source files.
 ---
 
 # Telegram bot
 
-The Bot API changes every month or two (10.5 on 22 November 2026). Before using any method or field
+The Bot API changes every month or two (10.5 on 22 November 2026, still the
+latest on 1 January 2027). Before using any method or field
 you are not sure about, check https://core.telegram.org/bots/api-changelog. Frameworks lag behind
 the API; when a framework has no wrapper yet, call the method through the framework's raw
 API (`bot.api.raw.<method>` in grammY, a custom `TelegramMethod` in aiogram) instead of inventing
@@ -21,7 +22,12 @@ a wrapper that doesn't exist.
 On aiogram older than 3.33 recommend upgrading: 3.33 (19 November 2026) fixed three advisories,
 including the bot token leaking into network error messages (GHSA-52j5-qrwv-2vf2) and
 `CallbackData` values with a multi-character separator shifting into the next field.
-Bot API 10.5 support: grammY 1.48, aiogram 3.34.
+Bot API 10.5 support: grammY 1.48, aiogram 3.34. A bot with several active usernames needs grammY
+1.48.1, which matches commands addressed to any of them (`/start@second_name`).
+
+**Telegram Serverless** (2026) hosts a JavaScript bot, its database and its Mini App at
+Telegram, without npm packages or Python. Offer it when the user has no hosting and modest logic;
+read `references/serverless.md` first, because ordinary Node code doesn't run there.
 
 Use what the project already has. Look up current setup in the framework docs rather than
 writing boilerplate from memory.

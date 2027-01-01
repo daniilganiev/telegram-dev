@@ -80,9 +80,11 @@ def validate_init_data(init_data: str, bot_token: str, max_age_sec: int = 86400)
 ```
 
 aiogram ships `aiogram.utils.web_app.safe_parse_webapp_init_data(token, init_data)` (raises
-`ValueError` on a bad signature) and `@tma.js/init-data-node` covers Node; prefer them when the
-project already uses those libraries. aiogram's helper does not reject old data, so check
-`auth_date` yourself.
+`ValueError` on a bad signature). In TypeScript `@tma.js/init-data` 4.x has
+`await validate(rawInitData, botToken, { expiresIn: 3600 })`, built on Web Crypto (Node 20+, Bun,
+Deno, Workers), and `validate3rd(rawInitData, botId)` for checks without the token. Prefer these when
+the project already uses the libraries. aiogram's helper does not reject old data, so check
+`auth_date` yourself. `@telegram-apps/init-data-node` is deprecated; move to the `@tma.js` packages.
 
 ## Without the bot token (third parties)
 

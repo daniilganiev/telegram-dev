@@ -2,7 +2,7 @@
 
 Sources: https://docs.ton.org/applications/payments/overview, `.../payments/gram`,
 `.../payments/jettons`, `.../ton-connect/how-to/send-transaction`, the TON Center Streaming API
-docs. Checked October 2026.
+and Webhook API docs. Checked October 2026; overview, webhooks and limits again on 1 January 2027.
 
 Naming: Toncoin is also called **Gram**. The smallest unit is 10^-9. Keep amounts as integers
 (BigInt or strings), never floats.
@@ -23,12 +23,15 @@ Write the decision into `PRODUCT.md`.
 
 ## Pick the lightest option
 
-1. **TON Pay SDK** (https://docs.ton.org/ecosystem/ton-pay/overview): payments, subscriptions and
-   status tracking on top of TON Connect. Read its current docs before writing code; the pages
-   moved recently.
-2. **Plain transfer + backend verification** (below).
+1. **Plain transfer + backend verification** (below).
+2. **A self-hosted processor** the TON docs recommend: TON Center's
+   https://github.com/toncenter/payment-processor for Gram-only deposits, or Bicycle for Gram and
+   jettons (https://docs.ton.org/applications/payments/overview). The user reviews and runs it.
 3. **A payment contract** only for on-chain logic such as escrow or splits. Every contract is an
    audit surface; see `contracts.md`.
+
+Older answers suggest the **TON Pay SDK**. Its page is gone from the TON docs and redirects to a
+third-party repository last updated in March 2026, so don't pick it for new work.
 
 ## Two deposit architectures
 
@@ -54,7 +57,8 @@ couldn't initialize, and send the first deposit to a not-yet-deployed address as
    `messages` with a user-friendly (TEP-2) `address`, `amount` as a string of smallest units and
    `payload` (a text-comment cell holding the order id). Prefer `messages` over structured
    `items` (alpha, uneven wallet support).
-3. Backend finds the incoming transaction by **polling the merchant address or a stream**, not by
+3. Backend finds the incoming transaction by **polling the merchant address, a stream or a TON
+   Center webhook**, not by
    trusting the browser, and verifies all of: destination and network; payload carries a known,
    unpaid, unexpired order id; value at least the price (integer comparison); compute and action
    phases succeeded and the message wasn't bounced; finality deep enough (below).
@@ -80,6 +84,19 @@ in the masterchain, never changes). Rules:
 The Streaming API (SSE or WebSocket, with `min_finality`) **does not replay missed events**.
 After any disconnect or restart, resynchronize by polling the indexer API (v3) from your
 checkpoint. Old indexer v1 (`/api/index`) is disabled; use `/api/v3`.
+
+**TON Center Webhook API** (https://docs.ton.org/api/webhooks/overview) pushes batches of
+**finalized** transactions or jetton transfers to your HTTPS endpoint, with retries, and needs no
+open connection. Rules:
+
+- Verify `webhook-signature` before parsing: HMAC-SHA256 over `id.timestamp.raw-body`, keyed with the
+  base64-decoded part of the secret after `whsec_`, compared in constant time as `v1,<base64>`.
+  Reject old `webhook-timestamp` values.
+- Delivery is at least once: deduplicate by `data.events[].id`.
+- Save the events, then answer 2xx within 15 seconds. About a day of failures pauses the
+  subscription, and a new one starts paused, so monitor its state and reconcile gaps through API v3.
+- Finalized doesn't mean successful: failed transactions arrive too. Run every check from the order
+  flow above. For `jetton_transfers`, restrict the subscription to trusted masters.
 
 ## Reliability and rate limits
 

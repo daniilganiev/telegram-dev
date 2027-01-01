@@ -53,6 +53,10 @@ ask before changing code. For an automated pass run `/telegram-dev:audit-project
 
 ## Hosting and operations
 
+On Telegram Serverless the platform covers HTTPS, the webhook and restarts; check instead that the
+deployed code matches the folder, migrations are applied and the webhook is in sync
+(`telegram-bot/references/serverless.md`).
+
 - [ ] HTTPS with a valid certificate; a health check; restarts on crash.
 - [ ] Logs without personal data or secrets; alerts on error spikes and webhook failures
       (`getWebhookInfo` shows `last_error_message` and pending updates).

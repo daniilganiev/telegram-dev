@@ -26,7 +26,7 @@ goes into code and checklists.
 - Acton: https://ton-blockchain.github.io/acton/docs (commands, tests, wallets, deployment,
   verification, installation and WSL); index: https://ton-blockchain.github.io/acton/llms.txt
 - Telegram: https://core.telegram.org/bots, `/bots/features`, `/bots/faq`, `/bots/api`,
-  `/bots/api-changelog`, `/bots/webapps`, `/bots/payments-stars`, `/bots/payments`
+  `/bots/api-changelog`, `/bots/webapps`, `/bots/serverless`, `/bots/payments-stars`, `/bots/payments`
 - Telegram clients: https://telegram.org/apps (for the Mini App test matrix)
 - TON Center API v3 (hosts, per-network keys, pagination, error codes):
   https://docs.ton.org/api/v3/overview
@@ -34,7 +34,7 @@ goes into code and checklists.
 - Publishing a plugin: https://claude.com/docs/directory/publish,
   https://claude.com/docs/plugins/pre-submission-checklist,
   https://code.claude.com/docs/en/plugins/manifest-reference
-- Background: https://claude.com/blog/build-plugins-for-claude
+- Background: https://claude.com/resources/articles/build-plugins-for-claude
 
 ## Checked against primary sources and changed the plugin
 
@@ -74,3 +74,17 @@ goes into code and checklists.
 - `@tonconnect/ui` 6.0–6.2 (27 November – 2 December 2026): redesigned modal,
   `withSecondaryButton`, `isCompact`; `@tonconnect/sdk` 5.0.2 restore fix (package CHANGELOGs).
 - Unchanged on 8 December 2026: Tolk 1.5, Acton 1.2.1, Mini Apps (last change in 10.1).
+- Telegram Serverless (core.telegram.org/bots/serverless; changes of 6 October and 8 December 2026),
+  checked 1 January 2027. Not in the Bot API changelog; found through the `Serverless` object on the
+  Mini Apps page.
+- `@tma.js/sdk` 4.0.0 (21 December 2026): package CHANGELOG; the quick start was type-checked and run
+  against 4.0.0 with a mocked environment. `@tma.js/init-data` 4.0.0 README;
+  `@telegram-apps/init-data-node` marked deprecated on npm.
+- TON Center Webhook API v1 and the payment processing overview (docs.ton.org). The TON Pay page
+  redirects to github.com/RSquad/ton-pay (last push 18 March 2026).
+- TON global version 18 (`doc/GlobalVersions.md` in ton-blockchain/ton); node v2026.12 needs no
+  changes in apps.
+- Acton 1.3.0 CHANGELOG (1 January 2027; release files not published yet that day), grammY 1.48.1
+  release notes, `@tonconnect/sdk` 5.1.1 and 5.1.2 CHANGELOG.
+- Widgets: still closed in production (issue 947, levlam, 1 January 2027).
+- Unchanged on 1 January 2027: Bot API 10.5, Developer Terms 6.2, aiogram 3.34, Tolk 1.5.

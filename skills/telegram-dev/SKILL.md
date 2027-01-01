@@ -29,6 +29,8 @@ Ask only what isn't clear yet:
    content are cheaper and safer off-chain. On-chain is for assets users own and can take
    elsewhere, wallet login, or value transfer between users.
 4. Language of the backend: TypeScript or Python.
+5. Where it will run: the user's own hosting, or Telegram Serverless (JavaScript only, no npm
+   packages; `telegram-bot/references/serverless.md`).
 
 Write the answers into a short `PRODUCT.md`: user flow, surfaces, payment method and why,
 on-chain vs off-chain split, admin model.
