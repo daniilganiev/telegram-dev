@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.5 — 2027-01-01
+- Telegram Serverless: the other skills, the audit and the security reviewer now know which usual
+  checks the platform does itself, so they don't ask for a webhook secret or a bot token in the code.
+- Clear limits on `tgcloud`: Claude runs only `status` and `diff`; commands that touch the live bot,
+  its users or its database are the user's. Warnings before dropping tables and before moving a bot.
+- `.tgcloud/` (CLI access token) added to the files Claude never reads and the audit looks for.
+- `serverless.md`: sample schema, release order, resumable broadcasts, and when a product can't live
+  there (third-party API keys, webhooks from other services).
+- `initData` samples: malformed input now returns "invalid" instead of raising an error (TypeScript
+  and Python). A forged `hash` was never accepted.
+- `deploy-testnet` warns that `--secure false` keeps the wallet phrase as plain text.
+- README and PRIVACY: Claude may also read the mainnet TON Center API when you ask about a mainnet
+  address. Agents find the plugin's checklists by absolute path.
+
 ## 0.3.4 — 2027-01-01
 - New `telegram-bot/references/serverless.md`: Telegram Serverless, Telegram's own hosting for bots
   and Mini Apps. When it fits, what ordinary Node code gets wrong there, and which commands act on

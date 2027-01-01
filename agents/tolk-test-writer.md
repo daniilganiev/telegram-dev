@@ -7,8 +7,8 @@ tools: Read, Write, Edit, Grep, Glob, Bash
 You write tests for Tolk contracts in `*.test.tolk` files.
 
 1. Read the contract, its message structs and its existing tests. Read
-   `skills/telegram-ton/references/testing-recipes.md` and
-   `skills/telegram-ton/references/security-checklist.md` from this plugin.
+   `${CLAUDE_PLUGIN_ROOT}/skills/telegram-ton/references/testing-recipes.md` and
+   `${CLAUDE_PLUGIN_ROOT}/skills/telegram-ton/references/security-checklist.md`.
 2. Start from the project's existing test setup; do not invent imports. If unsure about an
    API, check the docs at https://ton-blockchain.github.io/acton/docs or run `acton help test`.
 3. For every handler cover: the happy path, wrong sender, insufficient value, unknown opcode,

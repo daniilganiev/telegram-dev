@@ -13,7 +13,8 @@ description: Build Telegram Mini Apps (Web Apps) — BotFather setup, launch met
   layer on top (see `telegram-ton`).
 - Backend in any language. The only hard requirement is validating `initData` there.
 - No hosting yet: Telegram Serverless serves the front end and runs its endpoints with `initData`
-  already verified (JavaScript only; `telegram-bot/references/serverless.md`).
+  already verified (JavaScript only, no place for third-party API keys;
+  `telegram-bot/references/serverless.md`).
 
 These SDKs change often; check the current package docs before writing integration code.
 

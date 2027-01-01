@@ -13,7 +13,9 @@ app needs a TON contract.
    surfaces, payment method and the on-chain split; write `PRODUCT.md`.
 2. **Without `ton`:** start from an official Telegram Mini Apps template on `@tma.js/sdk` (check
    the current list in its docs) and add a small backend in the user's language with the
-   `initData` validation from `telegram-mini-app/references/init-data-validation.md`.
+   `initData` validation from `telegram-mini-app/references/init-data-validation.md`. If the user wants
+   Telegram to host it, use endpoints from `telegram-bot/references/serverless.md` as the backend: there
+   `initData` arrives verified, so skip step 5's own check.
 3. **With `ton`:** check `acton --version` (1.2.0+) and `node --version` (22.12+). On Windows Acton
    needs WSL; if it is missing, say so and stop rather than installing system tools. Then
    `acton new <name> --template counter --app`, `acton build`, `acton test`, `npm ci`.

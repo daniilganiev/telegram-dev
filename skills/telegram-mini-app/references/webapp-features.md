@@ -64,7 +64,7 @@ const rawInitData = retrieveRawInitData(); // send this string to the backend, w
 `@tma.js/sdk` **4.0 (21 December 2026) is a rewrite**, so 3.x snippets fail. Check the installed
 major version first:
 
-- without `init()` everything throws `NotInitializedError`; methods of an unmounted component throw
+- without `init()` any call to the Telegram client throws `NotInitializedError`; methods of an unmounted component throw
   `NotMountedError`;
 - `isAvailable()` and `ifAvailable()` are gone: use `isSupported()`, and `.supports(feature)` for
   newer parameters;
@@ -80,7 +80,6 @@ Telegram call `mockTelegramEnv(...)` before `init()`, and never ship the mock to
 ## TON Connect settings that bite
 
 More in the `telegram-ton` skill (`tonconnect-troubleshooting.md`, `ton-proof-auth.md`).
-
 
 - `tonconnect-manifest.json` must be public over HTTPS; icon PNG or ICO, 180x180, no CORS or
   auth gate.

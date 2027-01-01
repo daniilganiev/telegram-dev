@@ -5,10 +5,9 @@ description: Build, host and automate Telegram bots in TypeScript (grammY) or Py
 
 # Telegram bot
 
-The Bot API changes every month or two (10.5 on 22 November 2026, still the
-latest on 1 January 2027). Before using any method or field
-you are not sure about, check https://core.telegram.org/bots/api-changelog. Frameworks lag behind
-the API; when a framework has no wrapper yet, call the method through the framework's raw
+The Bot API changes every month or two (10.5 on 22 November 2026, still the latest on
+1 January 2027). Before using any method or field you are not sure about, check
+https://core.telegram.org/bots/api-changelog. Frameworks lag behind the API; when a framework has no wrapper yet, call the method through the framework's raw
 API (`bot.api.raw.<method>` in grammY, a custom `TelegramMethod` in aiogram) instead of inventing
 a wrapper that doesn't exist.
 
@@ -25,12 +24,16 @@ including the bot token leaking into network error messages (GHSA-52j5-qrwv-2vf2
 Bot API 10.5 support: grammY 1.48, aiogram 3.34. A bot with several active usernames needs grammY
 1.48.1, which matches commands addressed to any of them (`/start@second_name`).
 
-**Telegram Serverless** (2026) hosts a JavaScript bot, its database and its Mini App at
-Telegram, without npm packages or Python. Offer it when the user has no hosting and modest logic;
-read `references/serverless.md` first, because ordinary Node code doesn't run there.
-
 Use what the project already has. Look up current setup in the framework docs rather than
 writing boilerplate from memory.
+
+## Telegram Serverless
+
+Telegram can host a JavaScript bot, its database and its Mini App. **Read `references/serverless.md`
+before offering it, and whenever the project has `tgcloud/` or `tgcloud.jsonc`**: there are no npm
+packages, environment variables or secret store, and the webhook, token and deploy rules differ
+from the sections below. Offer it for modest logic when the user has no hosting. Don't offer it for bots
+that need a third-party API key, such as most AI bots.
 
 ## Setup
 
@@ -50,13 +53,16 @@ writing boilerplate from memory.
 
 ## Webhook or long polling
 
-- Local development: long polling. Production and serverless: webhook over HTTPS on port 443,
+On Telegram Serverless skip this section: the platform owns the webhook.
+
+- Local development: long polling. Production, including functions on Vercel or
+  Cloudflare: webhook over HTTPS on port 443,
   80, 88 or 8443.
 - `setWebhook` with a `secret_token` (1-256 chars of `A-Za-z0-9_-`); reject every request whose
   `X-Telegram-Bot-Api-Secret-Token` header doesn't match. Set `allowed_updates` to what the bot
   handles; add `pre_checkout_query` for payments and anything new you rely on, because some
   update types are not delivered unless listed.
-- Acknowledge fast. On serverless, do slow work after replying or in a queue; Telegram retries
+- Acknowledge fast. In serverless functions, do slow work after replying or in a queue; Telegram retries
   when the webhook times out, which produces duplicates.
 - Make handlers idempotent: key on `update_id` or on the business object (order id, charge id).
 - `getUpdates` doesn't work while a webhook is set. It returns the earliest 100 unconfirmed

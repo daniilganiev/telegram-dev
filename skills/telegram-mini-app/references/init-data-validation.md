@@ -27,7 +27,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 export function validateInitData(initData: string, botToken: string, maxAgeSec = 86400) {
   const params = new URLSearchParams(initData);
   const hash = params.get("hash");
-  if (!hash) return null;
+  if (!hash || !/^[0-9a-f]{64}$/.test(hash)) return null; // malformed input must not throw below
   params.delete("hash");
 
   const dataCheckString = [...params.entries()]
@@ -37,9 +37,7 @@ export function validateInitData(initData: string, botToken: string, maxAgeSec =
 
   const secretKey = createHmac("sha256", "WebAppData").update(botToken).digest();
   const expected = createHmac("sha256", secretKey).update(dataCheckString).digest("hex");
-  if (expected.length !== hash.length || !timingSafeEqual(Buffer.from(expected), Buffer.from(hash))) {
-    return null;
-  }
+  if (!timingSafeEqual(Buffer.from(expected), Buffer.from(hash))) return null;
 
   const authDate = Number(params.get("auth_date"));
   if (!authDate || Date.now() / 1000 - authDate > maxAgeSec) return null;
@@ -55,14 +53,18 @@ Python:
 import hashlib
 import hmac
 import json
+import re
 import time
 from urllib.parse import parse_qsl
 
 
 def validate_init_data(init_data: str, bot_token: str, max_age_sec: int = 86400) -> dict | None:
-    params = dict(parse_qsl(init_data, keep_blank_values=True, strict_parsing=True))
-    received_hash = params.pop("hash", None)
-    if not received_hash:
+    try:
+        params = dict(parse_qsl(init_data, keep_blank_values=True, strict_parsing=True))
+    except ValueError:  # malformed input is a failed check, not a server error
+        return None
+    received_hash = params.pop("hash", "")
+    if not re.fullmatch(r"[0-9a-f]{64}", received_hash):
         return None
 
     data_check_string = "\n".join(f"{k}={v}" for k, v in sorted(params.items()))

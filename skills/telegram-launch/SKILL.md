@@ -8,6 +8,10 @@ description: Get a Telegram bot or Mini App ready for real users — release che
 Go through the sections that apply, report each item as done, missing or not applicable, and
 ask before changing code. For an automated pass run `/telegram-dev:audit-project`.
 
+**Project with `tgcloud/` (Telegram Serverless):** read `telegram-bot/references/serverless.md` first.
+The platform covers the token, webhook secret, `allowed_updates`, `initData` signature and HTTPS, so mark
+those items not applicable and use the "Before launch" check from that file instead.
+
 ## Secrets and access
 
 - [ ] Bot token, API keys and webhook secret only in the host's env vars; `.env` git-ignored;
@@ -52,10 +56,6 @@ ask before changing code. For an automated pass run `/telegram-dev:audit-project
       holds real value. Mainnet deployment is done by the user.
 
 ## Hosting and operations
-
-On Telegram Serverless the platform covers HTTPS, the webhook and restarts; check instead that the
-deployed code matches the folder, migrations are applied and the webhook is in sync
-(`telegram-bot/references/serverless.md`).
 
 - [ ] HTTPS with a valid certificate; a health check; restarts on crash.
 - [ ] Logs without personal data or secrets; alerts on error spikes and webhook failures

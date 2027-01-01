@@ -18,7 +18,9 @@ Follow these steps in order and stop at the first failure, explaining it to the 
 3. **Wallet check.** The script names its wallet (for example `scripts.wallet("deployer")`);
    `acton wallet list` must show that name. If it doesn't, give the user the commands to run
    in their own terminal: `acton wallet new --name deployer --version v5r1 --local` (add
-   `--secure false` in WSL, where there is no native key store and the command waits forever)
+   `--secure false` in WSL, where there is no native key store and the command waits forever; warn
+   that the phrase is then kept as plain text in `wallets.toml`, so use a new wallet made only for
+   testnet and check that the file is git-ignored)
    and `acton wallet airdrop deployer` for free testnet GRAM, or suggest `--tonconnect`. The
    user runs them, so the mnemonic never enters the chat. Never ask for, import or handle a
    mnemonic: the same phrase controls the mainnet wallet too.

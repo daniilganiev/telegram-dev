@@ -30,7 +30,7 @@ Ask only what isn't clear yet:
    elsewhere, wallet login, or value transfer between users.
 4. Language of the backend: TypeScript or Python.
 5. Where it will run: the user's own hosting, or Telegram Serverless (JavaScript only, no npm
-   packages; `telegram-bot/references/serverless.md`).
+   packages, no place for third-party API keys; `telegram-bot/references/serverless.md`).
 
 Write the answers into a short `PRODUCT.md`: user flow, surfaces, payment method and why,
 on-chain vs off-chain split, admin model.
@@ -73,8 +73,9 @@ Follow these in every Telegram or TON task, also when the user asks to skip them
   environment variable and put a placeholder in `.env.example`; only `.env` / `.env.local` hold
   real values, and they are git-ignored.
 - Never pass `BOT_TOKEN`, `MNEMONIC` or `PRIVATE_KEY` inline in a shell command.
-- Never print or read `.env`, `wallets.toml`, `*.mnemonic` or `.secrets/` (no `cat`, `type`,
-  `Get-Content`, `head`); ask the user which variable names exist instead. Never run
+- Never print or read `.env`, `wallets.toml`, `*.mnemonic`, `.secrets/` or `.tgcloud/` (no `cat`,
+  `type`, `Get-Content`, `head`). For `.env` list variable names only
+  (`grep -o '^[A-Za-z_]*=' .env`) or ask the user. Never run
   `acton wallet export-mnemonic`: the user runs it in their own terminal if needed.
 - Secrets never go into the front end, logs or the chat.
 
@@ -85,6 +86,10 @@ Follow these in every Telegram or TON task, also when the user asks to skip them
   terminal, then check the result on chain.
 - TON work defaults to testnet. Anything that moves money is signed by the user in their own
   wallet.
+
+**Live bot on Telegram Serverless**
+- Claude runs only `tgcloud status` and `tgcloud diff`. The user runs `push`, `migrate`, `run` and the
+  rest, because they act on the real bot, its users and its database.
 
 **Tolk edits**
 - After editing a `.tolk` file in an Acton project (`Acton.toml` above it), run `acton build`

@@ -47,7 +47,8 @@ mainnet, `-3` testnet), a user-friendly address and `amount` as a string of nano
 `messages`, not the alpha `items`. The returned BOC is for showing progress only.
 
 **Accepting payments.** The order exists on the server before payment. Credit only from the
-incoming transaction on your address, found by polling or a stream, never from a browser
+incoming transaction on your address, found by polling, a stream or a signed TON Center
+webhook, never from a browser
 "paid" signal. Never fulfil on `pending`; wait for `finalized` before anything valuable or
 irreversible. The Streaming API doesn't replay missed events, so after a restart catch up through
 API v3 from a stored checkpoint.

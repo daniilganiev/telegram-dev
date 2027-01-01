@@ -10,8 +10,10 @@ Arguments: `$ARGUMENTS`. The first word is the project name (kebab-case; ask if 
 second is the language: `ts` (grammY, default) or `py` (aiogram 3). If the current folder
 already has `package.json` or `pyproject.toml`, follow it instead.
 
-0. If the user wants Telegram to host the bot (Telegram Serverless), don't scaffold a framework:
-   follow `telegram-bot/references/serverless.md` instead of the steps below.
+0. Only if the user wants Telegram to host the bot (Telegram Serverless): it is JavaScript only, so say
+   so if they passed `py`. Ask the questions from step 1, then use the `telegram-bot` skill's
+   `references/serverless.md` in place of steps 2, 3 and 6. Steps 4 and 5 still apply. In step 7
+   replace the token, hosting and `setWebhook` items with its "Who runs what" section.
 1. Check the runtime: `node --version` (22+) for `ts`, `python --version` (3.10+) for `py`.
    Ask only two things: what the bot does in one sentence, and whether it opens a Mini App
    and/or takes payments.

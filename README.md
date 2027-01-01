@@ -79,8 +79,9 @@ Ask Claude in plain language; the plugin's skills load on their own.
   Telegram Bot API or the public TON Center API. Those requests come from your machine or your
   server, not from the plugin.
 - **Requests Claude makes itself:** while working, Claude may open the public docs above, and
-  `deploy-testnet` (and debugging with `telegram-ton`) asks the public TON Center testnet API about
-  a contract or wallet address to confirm a transaction. Only public addresses are sent; no keys,
+  `deploy-testnet` (and debugging with `telegram-ton`) asks the public TON Center API
+  (testnet by default, mainnet when you ask about a mainnet address) about a contract or wallet
+  address, for example to confirm a transaction. Only public addresses are sent; no keys,
   tokens or personal data.
 - **No transactions from Claude.** The plugin never sends a transaction or requests faucet funds:
   `deploy-testnet` prepares and emulates the deployment, gives you the exact command to run in

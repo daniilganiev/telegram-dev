@@ -58,8 +58,7 @@ couldn't initialize, and send the first deposit to a not-yet-deployed address as
    `payload` (a text-comment cell holding the order id). Prefer `messages` over structured
    `items` (alpha, uneven wallet support).
 3. Backend finds the incoming transaction by **polling the merchant address, a stream or a TON
-   Center webhook**, not by
-   trusting the browser, and verifies all of: destination and network; payload carries a known,
+   Center webhook**, not by trusting the browser, and verifies all of: destination and network; payload carries a known,
    unpaid, unexpired order id; value at least the price (integer comparison); compute and action
    phases succeeded and the message wasn't bounced; finality deep enough (below).
 4. Fulfil once, keyed on transaction hash and order id.
